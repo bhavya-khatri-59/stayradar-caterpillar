@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StayRadar · PGs around Amazon, Bagmane Constellation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234F46E5'/%3E%3Ccircle cx='16' cy='15' r='6' fill='none' stroke='white' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='15' r='1.8' fill='%23FF9900'/%3E%3C/svg%3E">
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">
+          <svg viewBox="0 0 32 32" width="30" height="30"><rect width="32" height="32" rx="9" fill="#4F46E5"/><circle cx="16" cy="16" r="9" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.5"/><circle cx="16" cy="16" r="5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="16" cy="16" r="1.9" fill="#FF9900"/></svg>
+        </div>
+        <div class="brand-text"><b>StayRadar</b><small>PGs &amp; co-living around Amazon · Bagmane Constellation</small></div>
+      </div>
+
+      <label class="search">
+        <span data-icon="search"></span>
+        <input id="q" type="search" placeholder="Search name, address or notes…   ( / )" autocomplete="off">
+      </label>
+
+      <div class="topbar-actions">
+        <div class="topstats" id="topstats"></div>
+        <button class="btn" id="btn-routes" title="Recalculate walking & driving directions to the entrance"><span data-icon="route"></span><span class="hide-sm">Directions</span></button>
+        <button class="btn primary" id="btn-scan"><span data-icon="radar"></span><span>Scan area</span></button>
+        <div class="menu-wrap">
+          <button class="icon-btn" id="btn-menu" title="More"><span data-icon="more"></span></button>
+          <div class="menu" id="menu" hidden>
+            <button data-act="rejected"><span data-icon="eye"></span>Review rejected candidates</button>
+            <button data-act="enrich"><span data-icon="star"></span>Fetch ratings &amp; contacts</button>
+            <button data-act="add"><span data-icon="plus"></span>Add a place manually</button>
+            <hr>
+            <button data-act="csv"><span data-icon="download"></span>Export CSV</button>
+            <button data-act="export"><span data-icon="download"></span>Backup (JSON)</button>
+            <button data-act="import"><span data-icon="upload"></span>Restore backup…</button>
+            <hr>
+            <button data-act="settings"><span data-icon="settings"></span>Settings &amp; API key</button>
+            <button data-act="help"><span data-icon="info"></span>Shortcuts &amp; tips</button>
+          </div>
+        </div>
+        <input type="file" id="file-import" accept="application/json" hidden>
+      </div>
+    </header>
+
+    <div class="body">
+      <aside class="sidebar" id="sidebar">
+        <div class="side-head" id="side-head"></div>
+        <div class="list" id="list"></div>
+        <div class="compare-bar" id="compare-bar" hidden></div>
+      </aside>
+
+      <main class="mapwrap">
+        <div id="map"></div>
+
+        <div class="map-controls">
+          <div class="ctl-group">
+            <button id="c-zoom-in" title="Zoom in"><span data-icon="plus"></span></button>
+            <button id="c-zoom-out" title="Zoom out"><span data-icon="minus"></span></button>
+          </div>
+          <div class="ctl-group">
+            <button id="c-park" title="Zoom to the Amazon campus"><span data-icon="building"></span></button>
+            <button id="c-fit" title="Fit the whole search area"><span data-icon="target"></span></button>
+            <button id="c-sat" title="Satellite / map"><span data-icon="layers"></span></button>
+          </div>
+          <div class="ctl-group">
+            <button id="c-rings" class="active" title="Walking-distance rings from the entrance"><span data-icon="rings"></span></button>
+            <button id="c-cov" title="Show which areas were scanned"><span data-icon="grid"></span></button>
+            <button id="c-edit" title="Adjust campus boundary &amp; entrance"><span data-icon="edit"></span></button>
+          </div>
+        </div>
+
+        <div class="legend" id="legend">
+          <div class="legend-title">Walk to entrance</div>
+          <div class="legend-row"><i class="lg g1"></i>≤ 10 min</div>
+          <div class="legend-row"><i class="lg g2"></i>10–20 min</div>
+          <div class="legend-row"><i class="lg g3"></i>20–30 min</div>
+          <div class="legend-row"><i class="lg g4"></i>&gt; 30 min</div>
+          <div class="legend-row"><i class="lg unk"></i>not routed yet</div>
+          <div class="legend-sep"></div>
+          <div class="legend-row"><i class="lg women"></i>Women-only</div>
+          <div class="legend-row"><i class="lg possible"></i>Possible match</div>
+          <div class="legend-row"><i class="lg star">★</i>High priority</div>
+        </div>
+
+        <div class="map-banner" id="map-banner" hidden></div>
+        <div class="edit-bar" id="edit-bar" hidden>
+          <b>Editing campus</b>
+          <span>Drag the orange corners to trace the boundary. Drag the green gate to the exact entrance.</span>
+          <button class="btn" id="edit-google">Re-fit from Google</button>
+          <button class="btn" id="edit-cancel">Cancel</button>
+          <button class="btn primary" id="edit-save">Save</button>
+        </div>
+      </main>
+
+      <aside class="detail" id="detail" aria-hidden="true"></aside>
+    </div>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toasts"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/classifier.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/google.js"></script>
+  <script src="js/scanner.js"></script>
+  <script src="js/routes.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
