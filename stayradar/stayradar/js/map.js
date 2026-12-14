@@ -34,14 +34,14 @@
     syncMarkers();
   }
 
-  /* ---- park: boundary, Amazon badge, entrance gate, rings ---------------- */
+  /* ---- park: boundary, company badge, entrance gate, rings ---------------- */
   function parkContent() {
     const d = document.createElement('div');
     d.className = 'park-pin';
     d.innerHTML = `<div class="park-pulse"></div>
       <div class="park-badge">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="1.5"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/></svg>
-        <div><b>AMAZON</b><small>${esc(store.state.park.name)}</small></div>
+        <div><b>${esc(String(store.state.park.company || '').toUpperCase())}</b><small>${esc(store.state.park.name)}</small></div>
       </div><div class="park-stem"></div>`;
     return d;
   }
@@ -66,7 +66,7 @@
       map, paths: park.polygon, strokeColor: '#E47911', strokeOpacity: 1, strokeWeight: 3.5,
       fillColor: '#FF9900', fillOpacity: 0.24, clickable: false, zIndex: 2, editable: editing,
     });
-    parkMarker = new L.AdvancedMarkerElement({ map, position: park.center, content: parkContent(), zIndex: 2000, title: `Amazon · ${park.name}` });
+    parkMarker = new L.AdvancedMarkerElement({ map, position: park.center, content: parkContent(), zIndex: 2000, title: `${park.company} · ${park.name}` });
     gateMarker = new L.AdvancedMarkerElement({ map, position: park.entrance, content: gateContent(), zIndex: 2100, title: 'Park entrance (distances are measured to here)', gmpDraggable: editing });
 
     drawRings();

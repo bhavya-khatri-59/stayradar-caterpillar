@@ -320,7 +320,7 @@
         <div class="d-actions">
           <a class="btn small" href="${esc(mapsLink(p))}" target="_blank" rel="noopener">${icon('pin', 14)} Google Maps</a>
           <a class="btn small" href="${esc(dirLink(p, 'walking'))}" target="_blank" rel="noopener">${icon('walk', 14)} Walk directions</a>
-          <a class="btn small" href="https://wa.me/?text=${encodeURIComponent(`${p.name} — ${walk ? fmtDur(walk.s) + ' walk' : ''} to Amazon (Bagmane Constellation). ${mapsLink(p)}`)}" target="_blank" rel="noopener">${icon('share', 14)} Share</a>
+          <a class="btn small" href="https://wa.me/?text=${encodeURIComponent(`${p.name} — ${walk ? fmtDur(walk.s) + ' walk' : ''} to ${st.park.company} (${st.park.name}). ${mapsLink(p)}`)}" target="_blank" rel="noopener">${icon('share', 14)} Share</a>
           ${p.source === 'manual' ? `<button class="btn small danger" data-act="remove">${icon('trash', 14)} Delete</button>` : ''}
           ${t === 'match' && p.tier === 'reject' ? '' : ''}
         </div>
@@ -687,7 +687,7 @@
         <div class="kv" style="gap:8px 24px"><span><kbd>/</kbd> search</span><span><kbd>Esc</kbd> close panel</span><span><kbd>J</kbd> / <kbd>K</kbd> next / previous</span><span><kbd>P</kbd> toggle priority</span><span><kbd>E</kbd> eliminate / restore</span><span><kbd>C</kbd> add to compare</span></div>
         <div class="note info"><b>Boundary &amp; entrance:</b> the campus outline and gate start from approximate coordinates, refined from Google on first run. Use the ✎ button on the map to drag the corners and the green gate to the exact entrance you use — all walking/driving distances are measured to that gate.</div>
         <div class="note info"><b>Dots colour</b> = walking time to the gate. <b>Grey</b> = women-only. <b>Dashed ring</b> = possible match. <b>Star</b> = your priority.</div>
-        <div class="note info"><b>Directions</b> are PG → gate along real roads and footpaths from Google's Routes API, so one-way streets and the ORR are accounted for.</div>
+        <div class="note info"><b>Directions</b> are PG → gate along real roads and footpaths from Google's Routes API, so one-way streets and Whitefield's main roads are accounted for.</div>
       </div><div class="m-foot"><button class="btn primary" data-close>Got it</button></div>`, { cls: 'narrow' });
   }
 

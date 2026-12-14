@@ -85,14 +85,14 @@
     const park = store.state.park;
     if (park.calibrated) return false;
     const { places } = await L.Place.searchByText({
-      textQuery: 'Bagmane Constellation Business Park, Bengaluru',
+      textQuery: 'RMZ NXT Campus 1A, Whitefield, Bengaluru',
       fields: ['displayName', 'location', 'viewport'],
       maxResultCount: 5, region: 'in', language: 'en',
       locationBias: { center: park.center, radius: 3000 },
     });
     const cand = (places || [])
       .map((x) => ({ x, d: PGF.util.haversine(park.center, { lat: x.location.lat(), lng: x.location.lng() }) }))
-      .filter((c) => c.d < 3000 && /bagmane|constellation/i.test(String(c.x.displayName)))
+      .filter((c) => c.d < 3000 && /rmz|nxt|caterpillar/i.test(String(c.x.displayName)))
       .sort((a, b) => a.d - b.d)[0];
     if (!cand) { store.setPark({ calibrated: true }); return false; }
 

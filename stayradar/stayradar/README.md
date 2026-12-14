@@ -1,6 +1,6 @@
-# StayRadar — find every PG around Amazon, Bagmane Constellation
+# StayRadar — find every PG around Caterpillar, RMZ NXT Whitefield
 
-A light, modern web app that sweeps a 2.5 km circle around the tech park, flags **every** PG / hostel / co-living / dorm that Google Maps knows about (even the ones that only appear when you zoom all the way in), measures real walking and driving directions to the park entrance, and lets you track rent, food, AC, contacts and notes for each one.
+A light, modern web app that sweeps a 2.5 km circle around the Caterpillar office (3rd Floor, Campus 1A, RMZ NXT, Whitefield Road, Bangalore), flags **every** PG / hostel / co-living / dorm that Google Maps knows about (even the ones that only appear when you zoom all the way in), measures real walking and driving directions to the park entrance, and lets you track rent, food, AC, contacts and notes for each one.
 
 Everything runs in your browser. No server, no build step. Your data is stored locally (localStorage) — use **⋯ → Backup (JSON)** to keep a copy.
 

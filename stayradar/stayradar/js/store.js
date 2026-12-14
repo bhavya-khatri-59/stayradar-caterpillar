@@ -4,14 +4,15 @@
   const { storage, debounce } = PGF.util;
 
   const DEFAULT_PARK = {
-    name: 'Bagmane Constellation Business Park',
-    company: 'Amazon',
-    // Approximate — the app tries to refine this from Google on first run, and you can drag everything to exact spots.
-    center: { lat: 12.9808, lng: 77.6962 },
-    entrance: { lat: 12.9791, lng: 77.6962 },
+    name: 'RMZ NXT, Campus 1A (3rd Floor), Whitefield',
+    company: 'Caterpillar',
+    address: '3rd Floor, Campus 1A, RMZ NXT, Whitefield Road, Bangalore',
+    // Approximate (EPIP Zone, Whitefield) — the app refines this from Google on first run, and you can drag everything to exact spots.
+    center: { lat: 12.9805, lng: 77.7255 },
+    entrance: { lat: 12.9795, lng: 77.7255 },
     polygon: [
-      { lat: 12.9826, lng: 77.6942 }, { lat: 12.9828, lng: 77.698 }, { lat: 12.981, lng: 77.6988 },
-      { lat: 12.9791, lng: 77.6982 }, { lat: 12.979, lng: 77.6946 }, { lat: 12.9806, lng: 77.6938 },
+      { lat: 12.9815, lng: 77.7245 }, { lat: 12.9815, lng: 77.7265 },
+      { lat: 12.9795, lng: 77.7265 }, { lat: 12.9795, lng: 77.7245 },
     ],
     calibrated: false,
   };
@@ -56,7 +57,11 @@
   const listeners = new Set();
   const state = {
     settings: Object.assign({}, DEFAULT_SETTINGS, storage.get('settings', {})),
-    park: Object.assign({}, DEFAULT_PARK, storage.get('park', {})),
+    // A park saved for a different company (e.g. an older Amazon/Bagmane setup) is discarded so the new office is used.
+    park: (() => {
+      const saved = storage.get('park', {});
+      return Object.assign({}, DEFAULT_PARK, saved.company === DEFAULT_PARK.company && saved.name === DEFAULT_PARK.name ? saved : {});
+    })(),
     places: storage.get('places', {}),
     user: storage.get('user', {}),
     coverage: storage.get('coverage', []),
